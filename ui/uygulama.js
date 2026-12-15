@@ -1,5 +1,6 @@
 import { ALANLAR, GECILDI, hesapla, guvenlikIsaretiVar } from "../engine/puanlama.js";
 import { sonucMetni, haberMetni, paylas } from "../engine/paylas.js";
+import { epostaGonder, epostaHazir } from "../engine/eposta.js";
 import { kediOturan, bahceKur, kediYuruyusu, yaprakSac, kalpYagmuru, dagit } from "./piksel.js";
 
 const paylasimSonucu = (r) => ({
@@ -119,6 +120,17 @@ function guvenlikEkrani() {
   const haberDugmesi = h("button", { class: "dugme ikincil" }, "Partnerime haber ver");
   const haberDurumu = h("p", { class: "soluk", role: "status" });
   haberDugmesi.addEventListener("click", async () => {
+    if (epostaHazir()) {
+      haberDugmesi.disabled = true;
+      haberDurumu.textContent = "Gönderiliyor…";
+      try {
+        await epostaGonder(haberMetni());
+        haberDurumu.textContent = "Partnerine haber verildi. Cevapların gitmedi, sadece yanında olmasını istediğin söylendi.";
+        return;
+      } catch {
+        haberDugmesi.disabled = false;
+      }
+    }
     try {
       const r = await paylas(haberMetni());
       haberDurumu.textContent = r === "kopyalandi"
@@ -189,8 +201,20 @@ function sonucEkrani() {
 
 function onizlemeEkrani() {
   const eposta = sonucMetni(durum.sonuc, durum.desteler, durum.ipuclari);
-  const gonderDugmesi = h("button", { class: "dugme ana" }, "Evet, paylaş");
   const bilgi = h("p", { class: "soluk", role: "status" });
+  const epostaDugmesi = h("button", { class: "dugme ana" }, "Evet, partnerime e-postayla gönder");
+  epostaDugmesi.addEventListener("click", async () => {
+    epostaDugmesi.disabled = true;
+    bilgi.textContent = "Gönderiliyor…";
+    try {
+      await epostaGonder(eposta);
+      bitisEkrani("Gönderildi, partnerinin e-postasına ulaştı. Paylaştığın için teşekkür ederim; bu cesaret ister.");
+    } catch {
+      epostaDugmesi.disabled = false;
+      bilgi.textContent = "E-posta şu an gitmedi. İnternetini kontrol edip tekrar deneyebilir ya da aşağıdan başka bir yolla paylaşabilirsin.";
+    }
+  });
+  const gonderDugmesi = h("button", { class: epostaHazir() ? "dugme ikincil" : "dugme ana" }, epostaHazir() ? "Başka bir yolla paylaş (WhatsApp…)" : "Evet, paylaş");
   gonderDugmesi.addEventListener("click", async () => {
     try {
       const r = await paylas(eposta);
@@ -204,10 +228,11 @@ function onizlemeEkrani() {
   });
   goster(h("section", { class: "kart" },
     h("h2", {}, "Partnerine tam olarak bu gidecek"),
-    h("p", { class: "soluk" }, "Kartlara verdiğin tek tek cevaplar gitmez; sadece bu özet gider. Telefonda paylaş menüsü açılır (WhatsApp, Mesajlar…), bilgisayarda metin kopyalanır."),
+    h("p", { class: "soluk" }, "Kartlara verdiğin tek tek cevaplar gitmez; sadece bu özet gider."),
     h("div", { class: "onizleme" }, eposta.mesaj),
-    gonderDugmesi,
+    epostaHazir() && epostaDugmesi,
     bilgi,
+    gonderDugmesi,
     h("button", { class: "dugme ikincil", onclick: sonucEkrani }, "Vazgeç, geri dön"),
   ));
 }
