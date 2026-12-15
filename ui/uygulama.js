@@ -208,7 +208,17 @@ function onizlemeEkrani() {
     bilgi.textContent = "Gönderiliyor…";
     try {
       await epostaGonder(eposta);
-      bitisEkrani("Gönderildi. Paylaştığın için teşekkür ederim; bu cesaret ister.");
+      const yedek = h("button", { class: "dugme ana" }, "Bir de WhatsApp'tan gönder");
+      const yedekBilgi = h("p", { class: "soluk", role: "status" });
+      yedek.addEventListener("click", async () => {
+        try {
+          const r = await paylas(eposta);
+          if (r !== "vazgecildi") yedekBilgi.textContent = paylasimSonucu(r);
+        } catch {
+          yedekBilgi.textContent = "Şu an paylaşamadım.";
+        }
+      });
+      bitisEkrani("E-posta gönderildi. E-postalar bazen geç ulaşabiliyor; garanti olsun diye bir de WhatsApp'tan gönderebilirsin. Paylaştığın için teşekkür ederim; bu cesaret ister.", [yedek, yedekBilgi]);
     } catch {
       epostaDugmesi.disabled = false;
       bilgi.textContent = "E-posta şu an gitmedi. İnternetini kontrol edip tekrar deneyebilir ya da aşağıdan başka bir yolla paylaşabilirsin.";
@@ -243,12 +253,13 @@ function bendeKalsin() {
   bitisEkrani("Hiçbir şey gönderilmedi ve hiçbir yere kaydedilmedi. Sayfayı kapattığında hepsi silinir.");
 }
 
-function bitisEkrani(metin) {
+function bitisEkrani(metin, ekler = []) {
   sakinMod(false);
   goster(h("section", { class: "kart" },
     kartKedisi(),
     h("h1", {}, "Tamam 🌿"),
     h("p", {}, metin),
+    ekler,
     h("p", { class: "soluk" }, "Kendine iyi bak. Bugün küçük, sevdiğin bir şey yapmak iyi gelebilir."),
     h("button", { class: "dugme ikincil", onclick: girisEkrani }, "Başa dön"),
   ));
