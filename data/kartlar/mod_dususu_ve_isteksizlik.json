@@ -1,0 +1,67 @@
+{
+  "alan": "mod_dususu_ve_isteksizlik",
+  "baslik": "Enerji düşüşü ve isteksizlik",
+  "aciklama": "Bir şey canını sıktıktan sonra gelen yorgunluk ve uzaklaşma",
+  "kartlar": [
+    {
+      "id": "mod_01",
+      "soru": "Canını sıkan bir şeyden sonra enerjin nasıl olur?",
+      "secenekler": [
+        { "metin": "Çabuk toparlanırım", "puan": 0 },
+        { "metin": "Biraz düşer", "puan": 1 },
+        { "metin": "Bütün günüm düşer", "puan": 2, "tetikleyici": "Tetiklenince günün tamamen düşmesi" },
+        { "metin": "Günlerce sürer", "puan": 3, "tetikleyici": "Günlerce süren enerji kaybı" }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "soru": "Eskiden sevdiğin şeyleri (resim çizmek gibi) son zamanlarda…",
+      "secenekler": [
+        { "metin": "Hâlâ severek yapıyorum", "puan": 0 },
+        { "metin": "Eskisi kadar sık değil", "puan": 1 },
+        { "metin": "Canım istemiyor", "puan": 2, "tetikleyici": "Sevdiği şeylere isteğin azalması" },
+        { "metin": "Hiç elim gitmiyor", "puan": 3, "tetikleyici": "Sevdiği şeylerden tamamen uzaklaşma" }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "soru": "Modun düştüğünde içinde en çok ne olur?",
+      "secenekler": [
+        { "metin": "Biraz sessizleşirim", "puan": 1 },
+        { "metin": "Huzursuz olurum, yerimde duramam", "puan": 2, "tetikleyici": "Mod düşünce huzursuzluk" },
+        { "metin": "Hiçbir şey yapmak istemem", "puan": 3, "tetikleyici": "Mod düşünce tamamen isteksizlik" },
+        { "metin": "Pek modum düşmez", "puan": 0 }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "soru": "Zor bir günden sonra uyku ve iştahın…",
+      "secenekler": [
+        { "metin": "Değişmez", "puan": 0 },
+        { "metin": "Biraz değişir", "puan": 1 },
+        { "metin": "Belirgin bozulur", "puan": 2, "tetikleyici": "Zor günlerden sonra uyku/iştah bozulması" },
+        { "metin": "Günlerce düzene girmez", "puan": 3, "tetikleyici": "Uzun süre bozulan uyku/iştah" }
+      ]
+    },
+    {
+      "id": "mod_05",
+      "soru": "Modun düşükken biri seni bir şey yapmaya çağırsa…",
+      "secenekler": [
+        { "metin": "Giderim, iyi gelir", "puan": 0 },
+        { "metin": "İkna olursam giderim", "puan": 1 },
+        { "metin": "Bahane bulurum", "puan": 2, "tetikleyici": "Mod düşükken davetlerden kaçma" },
+        { "metin": "Kimseyi görmek istemem", "puan": 3, "tetikleyici": "Mod düşükken herkesten uzaklaşma" }
+      ]
+    },
+    {
+      "id": "mod_06",
+      "soru": "Çok zor anlarda kendine zarar vermeyi düşündüğün oluyor mu?",
+      "hassas": true,
+      "secenekler": [
+        { "metin": "Hayır", "puan": 0 },
+        { "metin": "Bazen aklımdan geçiyor", "guvenlik": true },
+        { "metin": "Evet", "guvenlik": true }
+      ]
+    }
+  ]
+}

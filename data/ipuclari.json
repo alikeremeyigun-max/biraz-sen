@@ -1,0 +1,38 @@
+{
+  "aile_ve_gecmis_yuku": {
+    "sonuc_metni": "Aile konuları ve eski günler şu sıralar içinde en çok yer kaplayan şey gibi görünüyor.",
+    "ipuclari": [
+      "Aile konusunu o açmadıkça sen açma; açarsa yorum yapmadan sadece dinle.",
+      "Konuyu değiştirdiğinde üstüne gitme. \"Ne zaman istersen buradayım\" demen yeter.",
+      "Aile buluşmalarından önce ve sonra ona biraz daha yumuşak, sakin bir alan bırak.",
+      "\"Neden?\" yerine \"Bu sana ağır geldi galiba\" gibi cümleler kur."
+    ]
+  },
+  "utanc_ve_gorunurluk": {
+    "sonuc_metni": "Göz önünde olmak, fotoğraflar ve kendini yeterli bulmamak şu sıralar en hassas nokta gibi görünüyor.",
+    "ipuclari": [
+      "Fotoğraf çekmeden önce sor, \"istemiyorum\" derse ısrar etme.",
+      "Övgülerini görünüşten çok emeğine ve kalbine yönelt.",
+      "Başkalarıyla kıyaslayan şakalardan kaçın, kibar görünse bile.",
+      "Hata yaptığında hafife al: \"Olur böyle şeyler, beraber hallederiz.\""
+    ]
+  },
+  "mod_dususu_ve_isteksizlik": {
+    "sonuc_metni": "Canını sıkan bir şeyden sonra enerjisinin düşmesi ve sevdiği şeylerden uzaklaşması şu sıralar öne çıkıyor.",
+    "ipuclari": [
+      "Modu düşükken plan dayatma; küçük, baskısız bir şey öner (yürüyüş, beraber çay).",
+      "Resim gibi sevdiği şeyleri hatırlat ama zorlamadan: yanına bir kalem bırakmak bile yeter.",
+      "\"Hadi toparlan\" yerine \"Bugün yavaş gidebiliriz\" de.",
+      "Düşüşün uzun sürdüğünü fark edersen, nazikçe biriyle konuşmayı birlikte düşünebilirsiniz."
+    ]
+  },
+  "ice_atma_ve_kacinma": {
+    "sonuc_metni": "Hislerini anlatmakta zorlanmak ve yükü tek başına taşımak şu sıralar en belirgin alan gibi görünüyor.",
+    "ipuclari": [
+      "Konuşmayı zorlamadan, yazarak ya da sessizce yan yana durarak paylaşmasına alan aç.",
+      "\"Neyin var?\" yerine evet/hayır ile cevaplanabilecek küçük sorular sor.",
+      "Bir şey anlattığında hemen çözüm sunma; önce \"anlattığın için teşekkür ederim\" de.",
+      "Yük olmadığını hissettir: \"Bana anlatman bana yük değil, yakınlık.\""
+    ]
+  }
+}

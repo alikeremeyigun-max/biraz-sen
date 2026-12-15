@@ -1,0 +1,67 @@
+{
+  "alan": "utanc_ve_gorunurluk",
+  "baslik": "Görünmek ve kendini yetersiz hissetmek",
+  "aciklama": "Fotoğraflar, göz önünde olmak ve kendine bakış",
+  "kartlar": [
+    {
+      "id": "utanc_01",
+      "soru": "Biri fotoğrafını çekmek istediğinde…",
+      "secenekler": [
+        { "metin": "Sorun değil", "puan": 0 },
+        { "metin": "Önce bir bakmak isterim", "puan": 1 },
+        { "metin": "Kaçmak isterim", "puan": 2, "tetikleyici": "Fotoğraf çekilmekten kaçınma" },
+        { "metin": "Kendimi hiç beğenmem", "puan": 3, "tetikleyici": "Fotoğrafta kendini beğenmeme" }
+      ]
+    },
+    {
+      "id": "utanc_02",
+      "soru": "Kalabalık bir ortamda dikkatler sana dönünce…",
+      "secenekler": [
+        { "metin": "Rahatım", "puan": 0 },
+        { "metin": "Biraz utanırım", "puan": 1 },
+        { "metin": "Bir an önce bitsin isterim", "puan": 2, "tetikleyici": "Göz önünde olunca bunalma" },
+        { "metin": "Küçülüp kaybolmak isterim", "puan": 3, "tetikleyici": "Dikkat üzerindeyken kaybolma isteği" }
+      ]
+    },
+    {
+      "id": "utanc_03",
+      "soru": "Kendini başkalarıyla kıyasladığın oluyor mu?",
+      "secenekler": [
+        { "metin": "Pek olmaz", "puan": 0 },
+        { "metin": "Ara sıra", "puan": 1 },
+        { "metin": "Sık sık, ve eksik kalırım", "puan": 2, "tetikleyici": "Kıyaslayıp eksik hissetme" },
+        { "metin": "Hep, ve canımı sıkar", "puan": 3, "tetikleyici": "Sürekli kıyaslama ve yetersizlik hissi" }
+      ]
+    },
+    {
+      "id": "utanc_04",
+      "soru": "Biri seni övdüğünde…",
+      "secenekler": [
+        { "metin": "Mutlu olurum", "puan": 0 },
+        { "metin": "Biraz utanırım", "puan": 1 },
+        { "metin": "İnanmakta zorlanırım", "puan": 2, "tetikleyici": "Övgüye inanamama" },
+        { "metin": "Hak etmediğimi düşünürüm", "puan": 3, "tetikleyici": "Övgüyü hak etmediğini düşünme" }
+      ]
+    },
+    {
+      "id": "utanc_05",
+      "soru": "Bir hata yaptığında kendine nasıl davranırsın?",
+      "secenekler": [
+        { "metin": "Olur böyle şeyler derim", "puan": 0 },
+        { "metin": "Biraz takılırım", "puan": 1 },
+        { "metin": "Uzun süre kafama takarım", "puan": 2, "tetikleyici": "Hatalara uzun süre takılma" },
+        { "metin": "Kendime çok kızarım", "puan": 3, "tetikleyici": "Hata sonrası kendine sert davranma" }
+      ]
+    },
+    {
+      "id": "utanc_06",
+      "soru": "Yaptığın bir şeyi (resim gibi) başkasına göstermek…",
+      "secenekler": [
+        { "metin": "Hoşuma gider", "puan": 0 },
+        { "metin": "Seçtiğim kişilere gösteririm", "puan": 1 },
+        { "metin": "Çekinirim", "puan": 2, "tetikleyici": "Yaptıklarını göstermekten çekinme" },
+        { "metin": "Kimseye göstermem", "puan": 3, "tetikleyici": "Yaptıklarını tamamen saklama" }
+      ]
+    }
+  ]
+}

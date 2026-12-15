@@ -1,0 +1,67 @@
+{
+  "alan": "aile_ve_gecmis_yuku",
+  "baslik": "Aile ve geçmiş",
+  "aciklama": "Aile konuları ya da eski günler açılınca içinde olanlar",
+  "kartlar": [
+    {
+      "id": "aile_01",
+      "soru": "Biri ailenden söz etmeye başlayınca içinde ne olur?",
+      "secenekler": [
+        { "metin": "Bir şey olmaz, rahatım", "puan": 0 },
+        { "metin": "Biraz kasılırım", "puan": 1 },
+        { "metin": "Konu değişsin isterim", "puan": 2, "tetikleyici": "Aile konusu açılınca konuyu değiştirme isteği" },
+        { "metin": "İçim daralır, susarım", "puan": 3, "tetikleyici": "Aile konusu açılınca içine kapanma" }
+      ]
+    },
+    {
+      "id": "aile_02",
+      "soru": "Eski günlerin aklına gelmesi seni nasıl etkiler?",
+      "secenekler": [
+        { "metin": "Pek etkilemez", "puan": 0 },
+        { "metin": "Biraz buruklaşırım", "puan": 1 },
+        { "metin": "Bir süre kafam dağılır", "puan": 2, "tetikleyici": "Eski günler aklına gelince dağılma" },
+        { "metin": "Günüm kararır", "puan": 3, "tetikleyici": "Geçmişi hatırlayınca günün kararması" }
+      ]
+    },
+    {
+      "id": "aile_03",
+      "soru": "Ailenle konuştuktan ya da görüştükten sonra nasıl hissedersin?",
+      "secenekler": [
+        { "metin": "Genelde iyi", "puan": 0 },
+        { "metin": "Karışık", "puan": 1 },
+        { "metin": "Yorgun, biraz huzursuz", "puan": 2, "tetikleyici": "Aile görüşmesi sonrası huzursuzluk" },
+        { "metin": "Uzun süre kendime gelemem", "puan": 3, "tetikleyici": "Aile görüşmesi sonrası uzun süren ağırlık" }
+      ]
+    },
+    {
+      "id": "aile_04",
+      "soru": "Biri \"Ailen nasıl?\" diye sorsa…",
+      "secenekler": [
+        { "metin": "Rahatça anlatırım", "puan": 0 },
+        { "metin": "Kısa geçerim", "puan": 1 },
+        { "metin": "\"İyi\" deyip konuyu kapatırım", "puan": 2, "tetikleyici": "Aile sorulunca kısa kesip kapatma" },
+        { "metin": "Sorulmasından hoşlanmam", "puan": 3, "tetikleyici": "Aile sorusundan rahatsız olma" }
+      ]
+    },
+    {
+      "id": "aile_05",
+      "soru": "Çocukluğunla ilgili bir şey anlatman gerekse…",
+      "secenekler": [
+        { "metin": "Anlatırım, sorun değil", "puan": 0 },
+        { "metin": "Güzel anları seçerim", "puan": 1 },
+        { "metin": "Nereden başlayacağımı bilemem", "puan": 2, "tetikleyici": "Geçmişi anlatmaya başlayamama" },
+        { "metin": "Hiç anlatmak istemem", "puan": 3, "tetikleyici": "Geçmişe hiç dokunmak istememe" }
+      ]
+    },
+    {
+      "id": "aile_06",
+      "soru": "Bayram, doğum günü gibi aile buluşmaları yaklaşınca…",
+      "secenekler": [
+        { "metin": "Sevinirim", "puan": 0 },
+        { "metin": "Olağan karşılarım", "puan": 1 },
+        { "metin": "İçimde bir gerginlik başlar", "puan": 2, "tetikleyici": "Aile buluşmaları öncesi gerginlik" },
+        { "metin": "Günler öncesinden modum düşer", "puan": 3, "tetikleyici": "Aile buluşmaları öncesi mod düşüşü" }
+      ]
+    }
+  ]
+}

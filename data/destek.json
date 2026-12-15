@@ -1,0 +1,13 @@
+{
+  "baslik": "Bunu paylaştığın için teşekkür ederim",
+  "mesaj": "Böyle düşünceler insanı çok yorar ve bunları tek başına taşımak zorunda değilsin. Şu an kendini güvende hissetmiyorsan lütfen hemen yardım iste.",
+  "hatlar": [
+    { "ad": "Acil yardım", "numara": "112", "not": "Şu an tehlikedeysen hemen ara. 7/24, ücretsiz." }
+  ],
+  "adimlar": [
+    "Güvendiğin birini ara ya da yanına çağır.",
+    "Kendine zarar verebilecek şeyleri bir süre uzaklaştır.",
+    "Bir doktor ya da psikologla konuşmak çok iyi gelebilir; ilk adımı birlikte atabiliriz."
+  ],
+  "partner_mesaji": "Partnerin şu an biraz zor bir an yaşıyor ve senin yanında olmana ihtiyacı olabilir. Lütfen onu yargılamadan ara ya da yanına git."
+}

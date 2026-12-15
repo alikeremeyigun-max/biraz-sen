@@ -1,0 +1,68 @@
+{
+  "alan": "ice_atma_ve_kacinma",
+  "baslik": "İçine atmak ve konuyu geçiştirmek",
+  "aciklama": "Anlatamamak, konuyu değiştirmek ve yükü tek başına taşımak",
+  "kartlar": [
+    {
+      "id": "ice_01",
+      "soru": "Canın sıkıldığında bunu birine söyler misin?",
+      "secenekler": [
+        { "metin": "Genelde söylerim", "puan": 0 },
+        { "metin": "Bazen", "puan": 1 },
+        { "metin": "Nadiren", "puan": 2, "tetikleyici": "Canı sıkılınca nadiren paylaşma" },
+        { "metin": "Hiç söylemem, içime atarım", "puan": 3, "tetikleyici": "Her şeyi içine atma" }
+      ]
+    },
+    {
+      "id": "ice_02",
+      "soru": "Hislerini kelimelere dökmek senin için…",
+      "secenekler": [
+        { "metin": "Kolay", "puan": 0 },
+        { "metin": "Bazen zor", "puan": 1 },
+        { "metin": "Çoğu zaman zor", "puan": 2, "tetikleyici": "Hislerini anlatmakta zorlanma" },
+        { "metin": "Kelimeler hiç gelmez", "puan": 3, "tetikleyici": "Hislerini hiç kelimeye dökememe" }
+      ]
+    },
+    {
+      "id": "ice_03",
+      "soru": "Ağır bir konu açılınca genelde ne yaparsın?",
+      "secenekler": [
+        { "metin": "Konuşurum", "puan": 0 },
+        { "metin": "Dinlerim ama az konuşurum", "puan": 1 },
+        { "metin": "Şakayla geçiştiririm", "puan": 2, "tetikleyici": "Ağır konuları şakayla geçiştirme" },
+        { "metin": "Konuyu değiştiririm", "puan": 3, "tetikleyici": "Ağır konu açılınca konuyu değiştirme" }
+      ]
+    },
+    {
+      "id": "ice_04",
+      "soru": "Bir sorunla karşılaşınca…",
+      "secenekler": [
+        { "metin": "Yardım isterim", "puan": 0 },
+        { "metin": "Önce kendim denerim", "puan": 1 },
+        { "metin": "Kimseye yük olmak istemem", "puan": 2, "tetikleyici": "Yük olmaktan çekinme" },
+        { "metin": "Hep tek başıma taşırım", "puan": 3, "tetikleyici": "Her yükü tek başına taşıma" }
+      ]
+    },
+    {
+      "id": "ice_05",
+      "soru": "Biri \"Neyin var?\" diye sorunca…",
+      "secenekler": [
+        { "metin": "Anlatırım", "puan": 0 },
+        { "metin": "Biraz anlatırım", "puan": 1 },
+        { "metin": "\"Bir şey yok\" derim", "puan": 2, "tetikleyici": "\"Bir şey yok\" deyip kapatma" },
+        { "metin": "Sorulması beni daha da kapatır", "puan": 3, "tetikleyici": "Sorulunca daha da kapanma" }
+      ]
+    },
+    {
+      "id": "ice_06",
+      "soru": "Sana en kolay gelen paylaşma yolu hangisi?",
+      "bilgi": true,
+      "secenekler": [
+        { "metin": "Yüz yüze konuşmak", "puan": 0, "tercih": "Yüz yüze konuşmak" },
+        { "metin": "Yazarak anlatmak", "puan": 1, "tercih": "Yazarak anlatmak" },
+        { "metin": "Yan yana sessizce durmak", "puan": 1, "tercih": "Yan yana sessizce durmak" },
+        { "metin": "Hiçbiri, kendi kendime atlatmak", "puan": 2, "tercih": "Kendi kendine atlatmak", "tetikleyici": "Paylaşmak yerine yalnız atlatmayı seçme" }
+      ]
+    }
+  ]
+}
