@@ -117,6 +117,20 @@ const YAPRAK = [".pp", "ppp", "pp."];
 const KALP = [".rr.rr.", "rRrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."];
 const OT = ["....g.....g......g..", "g..gg.g..ggg.g..ggg.", "gGggGgggGgGgggGggGgg"];
 
+const KEDI_UYUYAN = [
+  "........k.k...",
+  "..kkkkkkokok..",
+  ".kooooooooook.",
+  "kooooooookkook",
+  "koooooooooopok",
+  "koowwwwooooook",
+  ".kkkkkkkkkkkk.",
+];
+const ZZZ = ["LLLL", "..L.", ".L..", "LLLL"];
+const KALP_KUCUK = [".r.r.", "rrrrr", ".rrr.", "..r.."];
+const KALP_LAVANTA = KALP.map((s) => s.replaceAll("r", "l").replaceAll("R", "L"));
+const YILDIZ = ["..y..", ".yyy.", "yyyyy", ".yyy.", "..y.."];
+
 // ---- Çizim aracı ----
 
 const onbellek = new Map();
@@ -233,4 +247,75 @@ export function kalpYagmuru() {
     document.body.append(k);
     setTimeout(() => k.remove(), 4500);
   }
+}
+
+// ---- Ekrana dağılmış süsler ----
+
+/** Rastgele ama her açılışta aynı görünen sayı üreteci. */
+function tohumlu(t) {
+  return () => { t = (t * 9301 + 49297) % 233280; return t / 233280; };
+}
+
+function dagitikOge(tur, rnd) {
+  switch (tur) {
+    case "kalp": return sprite(rnd() < 0.5 ? KALP : KALP_LAVANTA, 3 + Math.floor(rnd() * 2), "atan");
+    case "kalpcik": return sprite(KALP_KUCUK, 4, "atan");
+    case "yildiz": return sprite(YILDIZ, 3, "parilti");
+    case "cicek": {
+      const turler = Object.keys(CICEKLER);
+      return sprite(CICEKLER[turler[Math.floor(rnd() * turler.length)]], 4, "sallanan");
+    }
+    case "kedi": {
+      const gri = rnd() < 0.4;
+      const ciz = (s) => (gri ? griYap(s) : s);
+      const img = sprite(ciz(KEDI_OTURAN), 4, "suzulen");
+      kareAnimasyonu(img,
+        [KEDI_OTURAN, KEDI_OTURAN_GOZ_KAPALI, KEDI_OTURAN, KEDI_OTURAN_KUYRUK, KEDI_OTURAN, KEDI_OTURAN_KUYRUK].map(ciz),
+        [3000 + rnd() * 3000, 160, 1200, 420, 420, 420]);
+      return img;
+    }
+    case "uyuyan": {
+      const kap = document.createElement("div");
+      kap.className = "uyuyan";
+      kap.append(sprite(rnd() < 0.5 ? griYap(KEDI_UYUYAN) : KEDI_UYUYAN, 4, "nefes"));
+      const z = sprite(ZZZ, 3, "zzz");
+      z.style.animationDelay = `${-rnd() * 3}s`;
+      kap.append(z);
+      return kap;
+    }
+  }
+}
+
+/**
+ * Kalpleri, çiçekleri ve kedileri ekrana dağıtır. Izgaraya bölüp her hücreye
+ * bir öğe koyar, böylece üst üste binmezler. Kartın arkasında kalanlar görünmez.
+ */
+export function dagit(kap) {
+  if (!kap) return;
+  const kur = () => {
+    kap.replaceChildren();
+    const rnd = tohumlu(7);
+    const g = window.innerWidth;
+    const y = window.innerHeight - 90; // alttaki bahçeye girmesin
+    const sutun = Math.max(3, Math.round(g / 150));
+    const satir = Math.max(4, Math.round(y / 130));
+    const turler = ["kalp", "cicek", "kedi", "kalpcik", "cicek", "yildiz", "kalp", "uyuyan", "cicek", "kalpcik"];
+    let n = 0;
+    for (let r = 0; r < satir; r++) {
+      for (let c = 0; c < sutun; c++) {
+        if (rnd() < 0.18) continue; // birkaç boşluk, nefes alsın
+        const tur = turler[n++ % turler.length];
+        const el = dagitikOge(tur, rnd);
+        el.classList.add("dagitik");
+        el.style.left = `${((c + 0.2 + rnd() * 0.6) / sutun) * 100}%`;
+        el.style.top = `${((r + 0.15 + rnd() * 0.6) / satir) * y}px`;
+        el.style.animationDelay = `${-rnd() * 6}s`;
+        el.style.animationDuration = `${4 + rnd() * 3}s`;
+        kap.append(el);
+      }
+    }
+  };
+  kur();
+  let bekle;
+  addEventListener("resize", () => { clearTimeout(bekle); bekle = setTimeout(kur, 250); });
 }

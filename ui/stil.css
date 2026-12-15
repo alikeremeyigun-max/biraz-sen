@@ -274,3 +274,59 @@ body.sakin #bahce .cicek { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   #bahce .cicek { animation: none; transform: translateX(-50%); }
 }
+
+/* ---------- Ekrana dağılmış süsler ---------- */
+#dagitik {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.dagitik { position: absolute; transform: translate(-50%, -50%); opacity: 0.9; }
+.dagitik.atan { animation: at 1.6s ease-in-out infinite; }
+.dagitik.parilti { animation: parilda 3s ease-in-out infinite; }
+.dagitik.sallanan { transform-origin: 50% 100%; animation: tepecik 4s ease-in-out infinite alternate; }
+.dagitik.suzulen { animation: yuz 5s ease-in-out infinite alternate; }
+.uyuyan .zzz {
+  position: absolute;
+  right: -6px;
+  top: -10px;
+  animation: zzz 3s ease-out infinite;
+}
+.uyuyan .nefes { animation: nefes 3s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@keyframes at {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  15% { transform: translate(-50%, -50%) scale(1.18); }
+  30% { transform: translate(-50%, -50%) scale(1); }
+  45% { transform: translate(-50%, -50%) scale(1.1); }
+}
+@keyframes parilda {
+  0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.8); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+@keyframes tepecik {
+  from { transform: translate(-50%, -50%) rotate(-7deg); }
+  to   { transform: translate(-50%, -50%) rotate(7deg); }
+}
+@keyframes yuz {
+  from { transform: translate(-50%, -50%); }
+  to   { transform: translate(-50%, calc(-50% - 8px)); }
+}
+@keyframes nefes {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.07); }
+}
+@keyframes zzz {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -22px); }
+}
+
+body.sakin #dagitik * { animation-play-state: paused !important; }
+body.sakin #dagitik { opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dagitik * { animation: none !important; }
+}

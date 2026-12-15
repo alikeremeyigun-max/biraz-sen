@@ -1,6 +1,6 @@
 import { ALANLAR, GECILDI, hesapla, guvenlikIsaretiVar } from "../engine/puanlama.js";
 import { sonucMetni, haberMetni, paylas } from "../engine/paylas.js";
-import { kediOturan, bahceKur, kediYuruyusu, yaprakSac, kalpYagmuru } from "./piksel.js";
+import { kediOturan, bahceKur, kediYuruyusu, yaprakSac, kalpYagmuru, dagit } from "./piksel.js";
 
 const paylasimSonucu = (r) => ({
   paylasildi: "Paylaşıldı. 💛",
@@ -39,6 +39,7 @@ async function yukle() {
   durum.ipuclari = await al("../data/ipuclari.json");
   durum.destek = await al("../data/destek.json");
   durum.akis = SIRA.flatMap((alan) => durum.desteler[alan].kartlar.map((kart) => ({ alan, kart })));
+  dagit(document.getElementById("dagitik"));
   bahceKur(document.getElementById("bahce"));
   kediYuruyusu(document.getElementById("yuruyen"));
 }
