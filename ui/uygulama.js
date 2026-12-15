@@ -208,7 +208,7 @@ function onizlemeEkrani() {
     bilgi.textContent = "Gönderiliyor…";
     try {
       await epostaGonder(eposta);
-      bitisEkrani("Gönderildi, partnerinin e-postasına ulaştı. Paylaştığın için teşekkür ederim; bu cesaret ister.");
+      bitisEkrani("Gönderildi. Paylaştığın için teşekkür ederim; bu cesaret ister.");
     } catch {
       epostaDugmesi.disabled = false;
       bilgi.textContent = "E-posta şu an gitmedi. İnternetini kontrol edip tekrar deneyebilir ya da aşağıdan başka bir yolla paylaşabilirsin.";
